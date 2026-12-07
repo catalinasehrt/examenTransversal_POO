@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<AnchorPane prefHeight="300.0" prefWidth="600.0" stylesheets="@lentepro.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.lentepro.controller.MainController">
+    <children>
+        <MenuBar prefHeight="26.0" prefWidth="600.0">
+            <menus>
+                <Menu mnemonicParsing="false" text="Administrar">
+                    <items>
+                        <MenuItem fx:id="itemAdministrarClientes" mnemonicParsing="false" text="Clientes" />
+                        <MenuItem fx:id="itemAdministrarEquipos" mnemonicParsing="false" text="Equipos y arriendos" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Salir">
+                    <items>
+                        <MenuItem fx:id="itemCerrarSesion" mnemonicParsing="false" text="Cerrar Sesion" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+        <Label layoutX="40.0" layoutY="100.0" styleClass="main-titulo" text="LentePro" />
+        <Label layoutX="40.0" layoutY="150.0" styleClass="main-sub" text="Arriendo de cámaras, iluminación y equipos de audio" />
+        <Label layoutX="40.0" layoutY="180.0" styleClass="main-sub" text="Use el menú Administrar &gt; Clientes o Equipos y arriendos para abrir el mantenedor." />
+    </children>
+</AnchorPane>

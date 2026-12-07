@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="770.0" prefWidth="900.0" stylesheets="@lentepro.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.lentepro.controller.EquiposController">
+    <children>
+        <AnchorPane prefHeight="80.0" prefWidth="900" styleClass="encabezado">
+            <children>
+                <Label layoutX="24.0" layoutY="12.0" styleClass="encabezado-titulo" text="LENTEPRO — ADMINISTRACIÓN DE EQUIPOS Y ARRIENDOS" />
+                <Label layoutX="24.0" layoutY="42.0" styleClass="encabezado-sub" text="Registro de arriendos, control de estado operativo y cálculo del monto total" />
+            </children>
+        </AnchorPane>
+        <Label layoutX="24" layoutY="92" styleClass="titulo-form" text="Formulario de equipo" />
+
+        <!-- Datos comunes -->
+        <Label layoutX="24" layoutY="129" styleClass="etiqueta" text="Tipo de equipo:" />
+        <ComboBox fx:id="cmbTipo" layoutX="170" layoutY="126" prefHeight="27.0" prefWidth="210" promptText="Seleccione..." />
+        <Label layoutX="400" layoutY="129" styleClass="etiqueta" text="Código inventario:" />
+        <TextField fx:id="txtCodigo" layoutX="560" layoutY="126" prefHeight="27.0" prefWidth="180" promptText="EQ-CM412" />
+        <Label layoutX="24" layoutY="163" styleClass="etiqueta" text="Cliente:" />
+        <ComboBox fx:id="cmbCliente" layoutX="170" layoutY="160" prefHeight="27.0" prefWidth="210" promptText="Seleccione..." />
+        <Label layoutX="400" layoutY="163" styleClass="etiqueta" text="Estado:" />
+        <ComboBox fx:id="cmbEstado" layoutX="560" layoutY="160" prefHeight="27.0" prefWidth="180" />
+        <Label layoutX="24" layoutY="197" styleClass="etiqueta" text="Marca:" />
+        <TextField fx:id="txtMarca" layoutX="170" layoutY="194" prefHeight="27.0" prefWidth="210" />
+        <Label layoutX="400" layoutY="197" styleClass="etiqueta" text="Modelo:" />
+        <TextField fx:id="txtModelo" layoutX="560" layoutY="194" prefHeight="27.0" prefWidth="316" />
+        <Label layoutX="24" layoutY="231" styleClass="etiqueta" text="Días (1-30):" />
+        <Spinner fx:id="spnDias" layoutX="170" layoutY="228" prefHeight="27.0" prefWidth="110" />
+        <Label layoutX="400" layoutY="231" styleClass="etiqueta" text="Valor comercial ($):" />
+        <TextField fx:id="txtValorComercial" layoutX="560" layoutY="228" prefHeight="27.0" prefWidth="180" promptText="50000 a 15000000" />
+        <Separator layoutX="24.0" layoutY="266.0" prefWidth="852.0" />
+
+        <!-- Datos propios de cada tipo -->
+        <Label layoutX="24" layoutY="274" styleClass="titulo-seccion" text="Datos de Cámara" />
+        <Label layoutX="324" layoutY="274" styleClass="titulo-seccion" text="Datos de Iluminación" />
+        <Label layoutX="610" layoutY="274" styleClass="titulo-seccion" text="Datos de Audio" />
+
+        <Label layoutX="24" layoutY="307" styleClass="etiqueta" text="Resolución:" />
+        <ComboBox fx:id="cmbResolucion" layoutX="130" layoutY="304" prefHeight="27.0" prefWidth="150" promptText="Seleccione..." />
+        <Label layoutX="24" layoutY="341" styleClass="etiqueta" text="Sensor:" />
+        <ComboBox fx:id="cmbSensor" layoutX="130" layoutY="338" prefHeight="27.0" prefWidth="150" promptText="Seleccione..." />
+
+        <Label layoutX="324" layoutY="307" styleClass="etiqueta" text="Potencia (W):" />
+        <TextField fx:id="txtPotencia" layoutX="450" layoutY="304" prefHeight="27.0" prefWidth="110" promptText="50 a 1200" />
+        <Label layoutX="324" layoutY="341" styleClass="etiqueta" text="Temp. color:" />
+        <ComboBox fx:id="cmbTemperatura" layoutX="450" layoutY="338" prefHeight="27.0" prefWidth="110" promptText="..." />
+
+        <Label layoutX="610" layoutY="307" styleClass="etiqueta" text="Micrófono:" />
+        <ComboBox fx:id="cmbMicrofono" layoutX="736" layoutY="304" prefHeight="27.0" prefWidth="140" promptText="Seleccione..." />
+        <Label layoutX="610" layoutY="341" styleClass="etiqueta" text="Conectividad:" />
+        <ComboBox fx:id="cmbConectividad" layoutX="736" layoutY="338" prefHeight="27.0" prefWidth="140" promptText="Seleccione..." />
+
+        <!-- Botones -->
+        <Button fx:id="btnCrear" layoutX="24" layoutY="394" mnemonicParsing="false" prefHeight="35.0" prefWidth="108" styleClass="accion, btn-crear" text="CREAR" />
+        <Button fx:id="btnEditar" layoutX="142" layoutY="394" mnemonicParsing="false" prefHeight="35.0" prefWidth="108" styleClass="accion, btn-editar" text="EDITAR" />
+        <Button fx:id="btnEliminar" layoutX="260" layoutY="394" mnemonicParsing="false" prefHeight="35.0" prefWidth="108" styleClass="accion, btn-eliminar" text="ELIMINAR" />
+        <Button fx:id="btnLimpiar" layoutX="378" layoutY="394" mnemonicParsing="false" prefHeight="35.0" prefWidth="108" styleClass="accion, btn-limpiar" text="LIMPIAR" />
+        <Button fx:id="btnAvanzar" layoutX="496" layoutY="394" mnemonicParsing="false" prefHeight="35.0" prefWidth="185" styleClass="accion, btn-avanzar" text="AVANZAR ESTADO" />
+        <Button fx:id="btnDetalle" layoutX="691" layoutY="394" mnemonicParsing="false" prefHeight="35.0" prefWidth="108" styleClass="accion, btn-detalle" text="DETALLE" />
+        <Label fx:id="lblMensaje" layoutX="24.0" layoutY="440.0" prefHeight="40.0" prefWidth="852.0" wrapText="true" />
+
+        <!-- Tabla -->
+        <Label layoutX="24" layoutY="492" styleClass="titulo-form" text="Equipos registrados" />
+        <Label layoutX="400.0" layoutY="497.0" styleClass="chip, chip-reservado" text="Reservado" />
+        <Label layoutX="490.0" layoutY="497.0" styleClass="chip, chip-entregado" text="Entregado" />
+        <Label layoutX="580.0" layoutY="497.0" styleClass="chip, chip-devuelto" text="Devuelto" />
+        <Label layoutX="665.0" layoutY="497.0" styleClass="chip, chip-cerrado" text="Cerrado" />
+        <TableView fx:id="tblEquipos" layoutX="24.0" layoutY="530.0" prefHeight="220.0" prefWidth="852.0">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="40.0" text="ID" />
+                <TableColumn fx:id="colCodigo" prefWidth="80.0" text="CÓDIGO" />
+                <TableColumn fx:id="colTipo" prefWidth="85.0" text="TIPO" />
+                <TableColumn fx:id="colMarca" prefWidth="80.0" text="MARCA" />
+                <TableColumn fx:id="colModelo" prefWidth="95.0" text="MODELO" />
+                <TableColumn fx:id="colCliente" prefWidth="110.0" text="CLIENTE" />
+                <TableColumn fx:id="colDetalle" prefWidth="150.0" text="DETALLE" />
+                <TableColumn fx:id="colDias" prefWidth="45.0" text="DÍAS" />
+                <TableColumn fx:id="colMonto" prefWidth="80.0" text="MONTO" />
+                <TableColumn fx:id="colEstado" prefWidth="87.0" text="ESTADO" />
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>

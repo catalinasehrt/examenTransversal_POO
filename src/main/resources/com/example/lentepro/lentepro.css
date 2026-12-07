@@ -1,0 +1,99 @@
+/* =========================================================
+   LentePro — tema oscuro profesional (I1)
+   Gris pizarra + negro mate + acentos ámbar/naranja,
+   inspirado en software de edición y producción audiovisual.
+   ========================================================= */
+
+.root {
+    -fx-base: #2b3036;                       /* gris pizarra */
+    -fx-background: #1b1d21;                 /* negro mate */
+    -fx-background-color: #1b1d21;
+    -fx-control-inner-background: #23272c;
+    -fx-control-inner-background-alt: #292e34;
+    -fx-accent: #ff9f1c;                     /* ámbar */
+    -fx-focus-color: #ff9f1c;
+    -fx-faint-focus-color: #ff9f1c22;
+    -fx-text-base-color: #e8eaed;
+    -fx-text-background-color: #e8eaed;
+    -fx-text-inner-color: #e8eaed;
+    -fx-prompt-text-fill: #8b939b;
+    -fx-font-family: "Segoe UI", "System";
+}
+
+.label { -fx-text-fill: #e8eaed; }
+
+/* ---------- Encabezado de cada ventana ---------- */
+.encabezado {
+    -fx-background-color: #0d0e10;
+    -fx-border-color: #ff9f1c;
+    -fx-border-width: 0 0 3 0;
+}
+.encabezado-titulo { -fx-text-fill: #ff9f1c; -fx-font-size: 20px; -fx-font-weight: bold; }
+.encabezado-sub    { -fx-text-fill: #9aa0a6; -fx-font-size: 14px; }
+
+.titulo-form    { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e8eaed; }
+.titulo-seccion { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #ff9f1c; }
+.etiqueta       { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #c9cdd2; }
+
+.separator .line { -fx-border-color: #3c4349; -fx-border-width: 1 0 0 0; }
+
+/* ---------- Pantalla de inicio ---------- */
+.main-titulo { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #ff9f1c; }
+.main-sub    { -fx-font-size: 15px; -fx-text-fill: #c9cdd2; }
+.menu-bar    { -fx-background-color: #0d0e10; }
+.menu-bar .label { -fx-text-fill: #e8eaed; }
+
+/* ---------- Botones ---------- */
+.accion {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+.accion:hover    { -fx-opacity: 0.85; }
+.accion:disabled { -fx-opacity: 0.35; }
+
+.btn-crear    { -fx-background-color: #ff9f1c; -fx-text-fill: #111111; }
+.btn-editar   { -fx-background-color: #5b7083; }
+.btn-eliminar { -fx-background-color: #a83232; }
+.btn-limpiar  { -fx-background-color: #3c4349; }
+.btn-avanzar  { -fx-background-color: #e8590c; }
+.btn-detalle  { -fx-background-color: #1f2327; -fx-border-color: #ff9f1c; -fx-border-radius: 4; -fx-text-fill: #ff9f1c; }
+
+/* ---------- Mensajes ---------- */
+.msg-exito, .msg-info, .msg-error { -fx-padding: 6 10; -fx-background-radius: 4; }
+.msg-exito { -fx-text-fill: #a8e6c1; -fx-background-color: #1d3a2d; }
+.msg-info  { -fx-text-fill: #c9d1d9; -fx-background-color: #2a3138; }
+.msg-error { -fx-text-fill: #ffb4ab; -fx-background-color: #4a1f1f; }
+
+/* ---------- Tablas ---------- */
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler { -fx-background-color: #0d0e10; }
+.table-view .column-header .label { -fx-text-fill: #ff9f1c; -fx-font-weight: bold; }
+.table-row-cell .table-cell { -fx-text-fill: #e8eaed; }
+
+/* Cada fila de la tabla de equipos se distingue por el estado del arriendo */
+.table-row-cell.estado-reservado { -fx-background-color: #5c4b17; }   /* ámbar */
+.table-row-cell.estado-entregado { -fx-background-color: #1d4d42; }   /* verde petróleo */
+.table-row-cell.estado-devuelto  { -fx-background-color: #6a3d17; }   /* naranja */
+.table-row-cell.estado-cerrado   { -fx-background-color: #2f343a; }   /* pizarra: bloqueado */
+.table-row-cell.estado-cerrado .table-cell { -fx-text-fill: #9aa0a6; }
+
+/* La fila seleccionada se ve ámbar brillante sin importar su estado */
+.table-row-cell:selected { -fx-background-color: #ff9f1c; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #111111; }
+
+/* Leyenda de colores de estado */
+.chip { -fx-padding: 3 10 3 10; -fx-background-radius: 10; -fx-text-fill: #e8eaed; }
+.chip-reservado { -fx-background-color: #5c4b17; }
+.chip-entregado { -fx-background-color: #1d4d42; }
+.chip-devuelto  { -fx-background-color: #6a3d17; }
+.chip-cerrado   { -fx-background-color: #2f343a; -fx-text-fill: #9aa0a6; }
+
+/* ---------- Cuadros de diálogo ---------- */
+.dialog-pane { -fx-background-color: #1b1d21; }
+.dialog-pane > .content.label { -fx-text-fill: #e8eaed; }
+.dialog-pane .header-panel { -fx-background-color: #0d0e10; }
+.dialog-pane .header-panel .label { -fx-text-fill: #ff9f1c; -fx-font-weight: bold; }
