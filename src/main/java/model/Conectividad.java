@@ -1,11 +1,17 @@
 package model;
 
 public enum Conectividad {
-    CABLEADO("cableado"), INALAMBRICO("inalámbrico");
+    CABLEADO("Cableado"),
+    INALAMBRICO("Inalámbrico");
 
-    private final String texto;
-    Conectividad(String texto) { this.texto = texto; }
+    private final String etiqueta;
+
+    Conectividad(String etiqueta) {
+        this.etiqueta = etiqueta;
+    }
 
     @Override
-    public String toString() { return texto; }
+    public String toString() {
+        return etiqueta;
+    }
 }

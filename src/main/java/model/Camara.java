@@ -1,57 +1,84 @@
 package model;
 
-import excepciones.ValidacionException;
-import java.util.List;
 
 public class Camara extends EquipoAudiovisual implements ICalibrable {
 
-    public static final List<String> RESOLUCIONES = List.of("FullHD", "4K", "8K");
-    public static final List<String> SENSORES = List.of("APS-C", "FullFrame");
+    public static final String TIPO = "Cámara";
+    public static final String CATEGORIA = "CM";
+    public static final double TARIFA_DIARIA = 25_000;
+    public static final double RECARGO_DIARIO_8K = 10_000;
 
-    private String resolucion;
-    private String sensor;
+    // atributos
+    private ResolucionCamara resolucion;
+    private TipoSensor sensor;
 
-    public Camara(String codigo, String marca, String modelo, int diasArriendo,
-                  int valorComercial, Cliente cliente, String resolucion, String sensor)
-            throws ValidacionException {
-        super(codigo, marca, modelo, diasArriendo, valorComercial, cliente);
+    // constructor
+    public Camara(String codigoInventario, Cliente cliente, String marca, String modelo,
+                  int diasArriendo, int valorComercial, ResolucionCamara resolucion, TipoSensor sensor) {
+        super(codigoInventario, CATEGORIA, cliente, marca, modelo, diasArriendo, valorComercial);
         setResolucion(resolucion);
         setSensor(sensor);
     }
 
-    public String getResolucion() { return resolucion; }
-    public String getSensor() { return sensor; }
+    // Getters and setters
+    public ResolucionCamara getResolucion() {
+        return resolucion;
+    }
 
-    public void setResolucion(String resolucion) throws ValidacionException {
-        verificarEditable();
-        if (resolucion == null || !RESOLUCIONES.contains(resolucion)) {
-            throw new ValidacionException("La resolución debe ser FullHD, 4K u 8K.");
+    public void setResolucion(ResolucionCamara resolucion) {
+        if (resolucion == null) {
+            throw new IllegalArgumentException("Debe seleccionar la resolución máxima (FullHD, 4K u 8K).");
         }
         this.resolucion = resolucion;
     }
 
-    public void setSensor(String sensor) throws ValidacionException {
-        verificarEditable();
-        if (sensor == null || !SENSORES.contains(sensor)) {
-            throw new ValidacionException("El sensor debe ser APS-C o FullFrame.");
+    public TipoSensor getSensor() {
+        return sensor;
+    }
+
+    public void setSensor(TipoSensor sensor) {
+        if (sensor == null) {
+            throw new IllegalArgumentException("Debe seleccionar el tipo de sensor (APS-C o FullFrame).");
         }
         this.sensor = sensor;
     }
 
     @Override
-    public String getCategoria() { return "CM"; }
+    public String getTipo() {
+        return TIPO;
+    }
 
     @Override
-    public int calcularValor() {
-        int porDia = 25000;
-        if (resolucion.equals("8K")) {
-            porDia += 10000;
-        }
-        return porDia * getDiasArriendo();
+    public String getDetalle() {
+        return resolucion + " · " + sensor;
+    }
+
+ //Tarifa
+    private double tarifaDiaria() {
+        return TARIFA_DIARIA + (resolucion == ResolucionCamara.UHD_8K ? RECARGO_DIARIO_8K : 0);
+    }
+
+    @Override
+    public double calcularMontoTotal() {
+        return getDiasArriendo() * tarifaDiaria();
     }
 
     @Override
     public String verificarCalibracionTecnica() {
-        return "Cámara " + getCodigo() + ": sensor " + sensor + " limpio y enfoque calibrado.";
+        return "Cámara " + getCodigoInventario() + " (" + getMarca() + " " + getModelo() + ")\n"
+                + "• Sensor " + sensor + ": limpieza y balance de blancos\n"
+                + "• Resolución " + resolucion + ": grabación de prueba sin píxeles muertos\n"
+                + "• Enfoque, exposición, baterías y tarjetas de memoria";
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Tipo: " + TIPO + "\n" + datosComunes()
+                + "Resolución máxima: " + resolucion + "\n"
+                + "Tipo de sensor: " + sensor + "\n"
+                + "Calibración previa a la entrega: requerida\n"
+                + "Tarifa diaria: " + pesos(tarifaDiaria())
+                + (resolucion == ResolucionCamara.UHD_8K ? " (incluye recargo 8K de " + pesos(RECARGO_DIARIO_8K) + ")" : "") + "\n"
+                + "Monto total: " + pesos(calcularMontoTotal());
     }
 }

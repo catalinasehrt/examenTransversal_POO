@@ -1,59 +1,89 @@
 package model;
 
-import excepciones.ValidacionException;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Objects;
 
 public class Cliente {
 
-    public static final List<String> CATEGORIAS =
-            List.of("estudiante", "independiente", "empresa");
-
-    private final String rut;
-    private String nombre;
+    // atributos
+    private int id;
+    private String rut;
+    private String nombreRazonSocial;
     private String telefono;
-    private String categoria;
-    private final List<EquipoAudiovisual> equipos = new ArrayList<>();
+    private CategoriaCliente categoria;
 
-    public Cliente(String rut, String nombre, String telefono, String categoria)
-            throws ValidacionException {
-        if (rut == null || !rut.matches("\\d{7,8}-[\\dkK]")) {
-            throw new ValidacionException("El RUT debe tener el formato 12345678-9.");
-        }
-        this.rut = rut;
-        setNombre(nombre);
+    // constructor
+    public Cliente(String rut, String nombreRazonSocial, String telefono, CategoriaCliente categoria) {
+        setRut(rut);
+        setNombreRazonSocial(nombreRazonSocial);
         setTelefono(telefono);
         setCategoria(categoria);
     }
 
-    public String getRut() { return rut; }
-    public String getNombre() { return nombre; }
-    public String getTelefono() { return telefono; }
-    public String getCategoria() { return categoria; }
-    public List<EquipoAudiovisual> getEquipos() { return new ArrayList<>(equipos); }
+    // Getters and setters
 
-    public void setNombre(String nombre) throws ValidacionException {
-        if (nombre == null || nombre.trim().isEmpty()) {
-            throw new ValidacionException("El nombre o razón social no puede estar vacio.");
-        }
-        this.nombre = nombre.trim();
+    /** @return identificador (0 si aún no ha sido almacenado). */
+    public int getId() {
+        return id;
     }
 
-    public void setTelefono(String telefono) throws ValidacionException {
-        if (telefono == null || !telefono.matches("\\d{9}")) {
-            throw new ValidacionException("El teléfono debe tener exactamente 9 digitos.");
+    /** @param id identificador asignado por la base de datos (no negativo). */
+    public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("El identificador no puede ser negativo.");
         }
-        this.telefono = telefono;
+        this.id = id;
     }
 
-    public void setCategoria(String categoria) throws ValidacionException {
-        if (categoria == null || !CATEGORIAS.contains(categoria)) {
-            throw new ValidacionException("La categoría debe ser: estudiante, independiente o empresa.");
+    public String getRut() {
+        return rut;
+    }
+
+    public void setRut(String rut) {
+        this.rut = Validaciones.rut(rut);
+    }
+
+    public String getNombreRazonSocial() {
+        return nombreRazonSocial;
+    }
+
+    public void setNombreRazonSocial(String nombreRazonSocial) {
+        this.nombreRazonSocial = Validaciones.textoObligatorio(nombreRazonSocial,
+                "El nombre o razón social no puede estar vacío.");
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = Validaciones.telefono(telefono);
+    }
+
+    public CategoriaCliente getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(CategoriaCliente categoria) {
+        if (categoria == null) {
+            throw new IllegalArgumentException("Debe seleccionar la categoría del cliente.");
         }
         this.categoria = categoria;
     }
 
-    public void agregarEquipo(EquipoAudiovisual equipo) {
-        equipos.add(equipo);
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Cliente otro)) return false;
+        return rut.equals(otro.rut);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(rut);
+    }
+
+    @Override
+    public String toString() {
+        return nombreRazonSocial + " (" + rut + ")";
     }
 }
