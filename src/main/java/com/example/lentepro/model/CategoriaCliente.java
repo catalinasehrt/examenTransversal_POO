@@ -1,4 +1,4 @@
-package model;
+package com.example.lentepro.model;
 
 public enum CategoriaCliente {
     ESTUDIANTE(1, "Estudiante"),

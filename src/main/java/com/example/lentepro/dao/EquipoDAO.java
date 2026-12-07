@@ -1,6 +1,6 @@
 package com.example.lentepro.dao;
 
-import model.EquipoAudiovisual;
+import com.example.lentepro.model.EquipoAudiovisual;
 
 import java.util.List;
 

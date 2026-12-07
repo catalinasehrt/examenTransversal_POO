@@ -1,4 +1,4 @@
-package model;
+package com.example.lentepro.model;
 
 
 public class Camara extends EquipoAudiovisual implements ICalibrable {

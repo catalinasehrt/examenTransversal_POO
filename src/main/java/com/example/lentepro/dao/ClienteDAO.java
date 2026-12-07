@@ -1,4 +1,4 @@
-import model.Cliente;
+import com.example.lentepro.model.Cliente;
 
 import java.util.List;
 

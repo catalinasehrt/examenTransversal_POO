@@ -1,4 +1,4 @@
-package model;
+package com.example.lentepro.model;
 
 import java.util.Locale;
 public abstract class EquipoAudiovisual {

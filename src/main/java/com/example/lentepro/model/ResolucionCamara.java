@@ -1,4 +1,4 @@
-package model;
+package com.example.lentepro.model;
 
 public enum ResolucionCamara {
     FULL_HD("FullHD"),

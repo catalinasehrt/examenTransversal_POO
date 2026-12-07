@@ -1,6 +1,6 @@
 package com.example.lentepro.dao;
 
-import model.*;
+import com.example.lentepro.model.*;
 
 import java.sql.*;
 import java.util.ArrayList;
