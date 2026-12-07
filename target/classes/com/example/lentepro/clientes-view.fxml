@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="900.0" stylesheets="@lentepro.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.lentepro.controller.ClientesController">
+    <children>
+        <AnchorPane prefHeight="80.0" prefWidth="900" styleClass="encabezado">
+            <children>
+                <Label layoutX="24.0" layoutY="12.0" styleClass="encabezado-titulo" text="LENTEPRO — ADMINISTRACIÓN DE CLIENTES" />
+                <Label layoutX="24.0" layoutY="42.0" styleClass="encabezado-sub" text="Registro, consulta y mantenimiento de productores y creadores de contenido" />
+            </children>
+        </AnchorPane>
+        <Label layoutX="24" layoutY="96" styleClass="titulo-form" text="Formulario de cliente" />
+        <Label layoutX="24" layoutY="134" styleClass="etiqueta" text="RUT:" />
+        <TextField fx:id="txtRut" layoutX="190" layoutY="131" prefHeight="27.0" prefWidth="200" promptText="12345678-9" />
+        <Label layoutX="410" layoutY="134" styleClass="etiqueta" text="Nombre o razón social:" />
+        <TextField fx:id="txtNombreRazonSocial" layoutX="590" layoutY="131" prefHeight="27.0" prefWidth="286" />
+        <Label layoutX="24" layoutY="172" styleClass="etiqueta" text="Teléfono:" />
+        <TextField fx:id="txtTelefono" layoutX="190" layoutY="169" prefHeight="27.0" prefWidth="200" promptText="9 dígitos" />
+        <Label layoutX="410" layoutY="172" styleClass="etiqueta" text="Categoría:" />
+        <ComboBox fx:id="cmbCategoria" layoutX="590" layoutY="169" prefHeight="27.0" prefWidth="200" promptText="Seleccione..." />
+        <Button fx:id="btnCrear" layoutX="24" layoutY="216" mnemonicParsing="false" prefHeight="35.0" prefWidth="110" styleClass="accion, btn-crear" text="CREAR" />
+        <Button fx:id="btnEditar" layoutX="150" layoutY="216" mnemonicParsing="false" prefHeight="35.0" prefWidth="110" styleClass="accion, btn-editar" text="EDITAR" />
+        <Button fx:id="btnEliminar" layoutX="276" layoutY="216" mnemonicParsing="false" prefHeight="35.0" prefWidth="110" styleClass="accion, btn-eliminar" text="ELIMINAR" />
+        <Button fx:id="btnLimpiar" layoutX="402" layoutY="216" mnemonicParsing="false" prefHeight="35.0" prefWidth="110" styleClass="accion, btn-limpiar" text="LIMPIAR" />
+        <Label fx:id="lblMensaje" layoutX="24.0" layoutY="266.0" prefHeight="36.0" prefWidth="852.0" wrapText="true" />
+        <Label layoutX="24" layoutY="316" styleClass="titulo-form" text="Clientes registrados" />
+        <TableView fx:id="tblClientes" layoutX="24.0" layoutY="350.0" prefHeight="220.0" prefWidth="852.0">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                <TableColumn fx:id="colRut" prefWidth="130.0" text="RUT" />
+                <TableColumn fx:id="colNombreRazonSocial" prefWidth="340.0" text="NOMBRE O RAZÓN SOCIAL" />
+                <TableColumn fx:id="colTelefono" prefWidth="160.0" text="TELÉFONO" />
+                <TableColumn fx:id="colCategoria" prefWidth="170.0" text="CATEGORÍA" />
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>
