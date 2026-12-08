@@ -9,7 +9,7 @@ public final class ConexionBD {
 
     private static final String URL = "jdbc:mysql://localhost:3306/test?useSSL=false";
     private static final String USUARIO = "root";
-    private static final String CLAVE = "1234";
+    private static final String CLAVE = "";
 
     private ConexionBD() {
 
