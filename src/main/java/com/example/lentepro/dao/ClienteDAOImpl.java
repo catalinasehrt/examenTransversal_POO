@@ -1,5 +1,9 @@
 package com.example.lentepro.dao;
 
+import com.example.lentepro.bbdd.ConexionBD;
+import com.example.lentepro.bbdd.ErroresBD;
+import com.example.lentepro.bbdd.PersistenciaException;
+import com.example.lentepro.model.CategoriaCliente;
 import com.example.lentepro.model.Cliente;
 
 import java.sql.Connection;
@@ -89,7 +93,7 @@ public class ClienteDAOImpl implements ClienteDAO {
             preparedStatement.setInt(1, id);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
-
+            // Si el cliente tiene equipos arrendados, la clave foránea lo impide (ErroresBD lo explica)
             throw ErroresBD.traducir(e, "eliminar el cliente (primero elimine sus arriendos)", null);
         }
     }
