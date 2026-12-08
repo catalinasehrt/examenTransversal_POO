@@ -1,13 +1,32 @@
 package com.example.lentepro.dao;
 
-import com.example.lentepro.model.*;
+import com.example.lentepro.bbdd.ConexionBD;
+import com.example.lentepro.bbdd.ErroresBD;
+import com.example.lentepro.bbdd.PersistenciaException;
+import com.example.lentepro.model.Audio;
+import com.example.lentepro.model.Camara;
+import com.example.lentepro.model.CategoriaCliente;
+import com.example.lentepro.model.Cliente;
+import com.example.lentepro.model.Conectividad;
+import com.example.lentepro.model.EquipoAudiovisual;
+import com.example.lentepro.model.EstadoArriendo;
+import com.example.lentepro.model.Iluminacion;
+import com.example.lentepro.model.ResolucionCamara;
+import com.example.lentepro.model.TemperaturaColor;
+import com.example.lentepro.model.TipoMicrofono;
+import com.example.lentepro.model.TipoSensor;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
 public class EquipoDAOImpl implements EquipoDAO {
 
+    // Valores de la tabla tipo_equipo (datos iniciales del script)
     private static final int TIPO_CAMARA = 1;
     private static final int TIPO_ILUMINACION = 2;
     private static final int TIPO_AUDIO = 3;
@@ -48,13 +67,14 @@ public class EquipoDAOImpl implements EquipoDAO {
                 int valor = resultSet.getInt("valor_comercial");
 
                 EquipoAudiovisual equipo;
-
+                // Según id_tipo se crea el objeto de la clase que corresponde (herencia)
                 switch (resultSet.getInt("id_tipo")) {
                     case TIPO_CAMARA -> equipo = new Camara(codigo, cliente, marca, modelo, dias, valor,
                             ResolucionCamara.valueOf(resultSet.getString("resolucion")),
                             TipoSensor.valueOf(resultSet.getString("sensor")));
                     case TIPO_ILUMINACION -> equipo = new Iluminacion(codigo, cliente, marca, modelo, dias, valor,
-                            resultSet.getInt("potencia_watts"), com.example.lentepro.model.TemperaturaColor.valueOf(resultSet.getString("temperatura_color")));
+                            resultSet.getInt("potencia_watts"),
+                            TemperaturaColor.valueOf(resultSet.getString("temperatura_color")));
                     case TIPO_AUDIO -> equipo = new Audio(codigo, cliente, marca, modelo, dias, valor,
                             TipoMicrofono.valueOf(resultSet.getString("tipo_microfono")),
                             Conectividad.valueOf(resultSet.getString("conectividad")));
@@ -99,7 +119,7 @@ public class EquipoDAOImpl implements EquipoDAO {
 
     @Override
     public void actualizar(EquipoAudiovisual equipo) throws PersistenciaException {
-
+        // R1: "AND id_estado <> ?" impide modificar un registro que ya está Cerrado
         String sql = "UPDATE equipo SET id_estado = ?, marca = ?, modelo = ?, dias_arriendo = ?, " +
                 "valor_comercial = ?, resolucion = ?, sensor = ?, potencia_watts = ?, " +
                 "temperatura_color = ?, tipo_microfono = ?, conectividad = ? " +
@@ -126,7 +146,7 @@ public class EquipoDAOImpl implements EquipoDAO {
 
     @Override
     public void eliminar(int id) throws PersistenciaException {
-
+        // R1: un equipo Cerrado no se elimina
         String sql = "DELETE FROM equipo WHERE id = ? AND id_estado <> ?";
         try (
                 Connection connection = ConexionBD.obtenerConexion();
@@ -142,6 +162,7 @@ public class EquipoDAOImpl implements EquipoDAO {
         }
     }
 
+    // Apoyo: asigna 6 parámetros seguidos (resolución, sensor, potencia, temperatura, micrófono, conectividad).
     // Lo que no corresponde al tipo del equipo queda en NULL.
     private void asignarDatosDelTipo(PreparedStatement ps, EquipoAudiovisual equipo, int inicio) throws SQLException {
         ps.setNull(inicio, Types.VARCHAR);
@@ -163,7 +184,7 @@ public class EquipoDAOImpl implements EquipoDAO {
         }
     }
 
-
+    // Apoyo: traduce el tipo del objeto al id_tipo de la tabla tipo_equipo
     private int obtenerIdTipo(EquipoAudiovisual equipo) {
         if (equipo instanceof Camara) {
             return TIPO_CAMARA;
