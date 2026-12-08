@@ -19,11 +19,7 @@ final class Validaciones {
         return valor.trim();
     }
 
-    /**
-     * Código de inventario: EQ- + categoría (CM, IL o AU) + 3 dígitos (ej: EQ-CM412).
-     *
-     * @param categoria categoría que corresponde al tipo de equipo (CM = cámara, IL = iluminación, AU = audio)
-     */
+
     static String codigoInventario(String valor, String categoria) {
         String v = textoObligatorio(valor, "El código de inventario no puede estar vacío.").toUpperCase();
         String ejemplo = "EQ-" + categoria + "412";

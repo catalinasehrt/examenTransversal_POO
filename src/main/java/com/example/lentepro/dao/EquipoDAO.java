@@ -5,7 +5,7 @@ import com.example.lentepro.model.EquipoAudiovisual;
 
 import java.util.List;
 
-/** Contrato de acceso a datos: QUÉ se puede hacer con los equipos (no CÓMO). */
+/** Contrato de acceso a datos: QUÉ se puede hacer con los equipos */
 public interface EquipoDAO {
 
     /** @return todos los equipos, cada uno como Camara, Iluminacion o Audio, con su id, estado y cliente. */

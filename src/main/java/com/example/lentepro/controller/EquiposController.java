@@ -26,7 +26,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.util.Optional;
 
-/** Controlador del mantenedor de equipos y arriendos. No contiene SQL: usa las interfaces DAO. */
+/** Controlador del mantenedor de equipos y arriendos. */
 public class EquiposController {
 
     private final EquipoDAO dao = new EquipoDAOImpl();
@@ -250,10 +250,7 @@ public class EquiposController {
         }
     }
 
-    /**
-     * Regla R1: avanza un solo paso (Reservado → Entregado → Devuelto → Cerrado).
-     * Antes de entregar, los equipos ICalibrable (Cámara y Audio) muestran su verificación técnica.
-     */
+
     private void avanzarEstado() {
         EquipoAudiovisual seleccionado = tblEquipos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {

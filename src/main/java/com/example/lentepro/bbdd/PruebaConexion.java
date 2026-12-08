@@ -3,7 +3,7 @@ package com.example.lentepro.bbdd;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-/** Ejecutar este main para verificar la conexión JDBC antes de crear los DAO. */
+// Ejecutar este main para verificar la conexión
 public class PruebaConexion {
 
     public static void main(String[] args) {

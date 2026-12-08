@@ -2,10 +2,7 @@ package com.example.lentepro.bbdd;
 
 import java.sql.SQLException;
 
-/**
- * Convierte un SQLException de MySQL en una PersistenciaException con un mensaje claro
- * (qué operación falló y por qué), para que la ventana lo muestre sin cerrarse.
- */
+
 public final class ErroresBD {
 
     private ErroresBD() {
@@ -34,14 +31,14 @@ public final class ErroresBD {
             return new PersistenciaException(
                     "MySQL rechazó el usuario o la clave. Revise los datos de ConexionBD.", e);
         }
-        if (codigo == 1062 && mensajeDuplicado != null) { // Duplicate entry (UNIQUE)
+        if (codigo == 1062 && mensajeDuplicado != null) {
             return new PersistenciaException(mensajeDuplicado, e);
         }
         if (codigo == 1451) { // FK: hay filas que dependen de esta
             return new PersistenciaException(
                     "No fue posible " + operacion + ": el registro tiene datos asociados.", e);
         }
-        if (codigo == 3819 || codigo == 4025) { // CHECK violado (MySQL / MariaDB)
+        if (codigo == 3819 || codigo == 4025) {
             return new PersistenciaException(
                     "No fue posible " + operacion + ": los datos no cumplen las restricciones de la base de datos.", e);
         }

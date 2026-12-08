@@ -5,7 +5,7 @@ import com.example.lentepro.model.Cliente;
 
 import java.util.List;
 
-/** Contrato de acceso a datos: QUÉ se puede hacer con los clientes (no CÓMO). */
+/** Contrato de acceso a datos: QUÉ se puede hacer con los clientes*/
 public interface ClienteDAO {
 
     List<Cliente> obtenerTodos() throws PersistenciaException;
